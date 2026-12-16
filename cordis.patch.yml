@@ -1,0 +1,9 @@
+# dsh-gpt-sop bundle 补丁层：把自己这一行插进 profile 组合。
+# - id：行标识，后续 patch 按 id 整行覆盖
+# - name：loader 要 import 的模块名，必须与 package.json 的 name 完全一致
+# - config.staticDir：要托管的 GPTSOP 前端构建目录（只读），改成你本机的实际路径
+- insert:
+    - id: gpt-sop
+      name: dsh-gpt-sop
+      config:
+        staticDir: 'C:/path/to/gpt_image_playground/dist'

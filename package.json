@@ -1,0 +1,40 @@
+{
+  "name": "dsh-gpt-sop",
+  "version": "0.1.0",
+  "description": "在 DSH 左侧栏添加 GPTSOP 入口，点开后于主区域以内嵌方式显示 GPTSOP 界面（只读取其前端构建产物，不修改 GPTSOP）。",
+  "type": "module",
+  "main": "index.js",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liangkunnhello/dsh-gpt-sop.git"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "harness:check": "node --check index.js && node --check client.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "id": "dsh-gpt-sop",
+    "name": "GptSop",
+    "repo": "liangkunnhello/dsh-gpt-sop",
+    "client": {
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
